@@ -56,11 +56,106 @@ public:
       data[target][i] += scalar*data[source][i];
     }
   }
-  
 
+  void eliminate_below(int pivot_row, int pivot_col){
+    for(int i = pivot_row + 1; i<r; i++){
+      add_rows(i, pivot_row, -data[i][pivot_col]/data[pivot_row][pivot_col]);
+    }
+  }
+
+  void eliminate_above(int pivot_row, int pivot_col){
+    for(int i = pivot_row -1; i>=0; i--){
+      add_rows(i, pivot_row, -data[i][pivot_col]/data[pivot_row][pivot_col]);
+    }
+  }
+  
+  int find_pivot_row(int start_row, int col){
+    for(int i = start_row; i<r; i++){
+      if(data[i][col] != 0) return i;
+    }
+    return -1;
+  }
+
+  int find_pivot_col(int row, int start_col){
+    for(int i = start_col; i<c; i++){
+      if(data[row][i] != 0) return i;
+    }
+    return -1;
+  }
+
+  int REF(){
+    int pivot_col=0;
+    int pivot_row=0;
+    int rank = 0;
+    while(pivot_row < r && pivot_col < c){
+      int found_row = find_pivot_row(pivot_row, pivot_col);
+
+      if(found_row == -1){
+	pivot_col++;
+	continue;
+      }
+      rank++;
+      if(found_row != pivot_row){
+      swap_rows(pivot_row, found_row);
+      }
+      
+      eliminate_below(pivot_row, pivot_col);
+
+      pivot_row++;
+      pivot_col++;
+    }
+    return rank;
+  }
+
+  int RREF(){
+    int pivot_row = 0;
+    int pivot_col = 0;
+    int rank = 0;
+    while(pivot_row< r && pivot_col < c){
+      int found_row = find_pivot_row(pivot_row, pivot_col);
+
+      if(found_row == -1){ pivot_col++;
+	continue;
+      }
+      rank++;
+      if(found_row != pivot_row){
+	swap_rows(pivot_row, found_row);
+      }
+      multiply_row(pivot_row, 1.0/ data[pivot_row][pivot_col]);
+      eliminate_below(pivot_row, pivot_col);
+      pivot_row++;
+      pivot_col++;
+  }
+    for(int i = rank - 1; i>=0; i--){
+      
+      int pivot = find_pivot_col(i,0);
+      if(pivot != -1){
+	eliminate_above(i,pivot);
+      }
+    }
+    return rank;
+  }
   
 };
 
 int main(){
-  cout<<"hello";
+
+
+    Matrix A(3,3);
+
+    A.input();
+
+    cout << "\nOriginal:\n";
+    A.print();
+
+    int rank = A.RREF();
+
+    cout << "\nRREF:\n";
+    A.print();
+
+    cout << "\nRank = "
+         << rank
+         << endl;
+    return 0;
+
 }

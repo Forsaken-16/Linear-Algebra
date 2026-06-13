@@ -3,6 +3,27 @@
 
 using namespace std;
 
+class Vector{
+  int d; 
+  vector<double> data;
+public:
+  Vector(int dimensions)
+    : d(dimensions),
+      data(vector<double>(d))
+  {}
+  int dimensions() const { return d;}
+
+  double get(int column) const{ return data[column];}
+
+  void set(int val, int column){
+    if(column >=0 && column < d){
+    data[column] = val;
+    } else {
+      cout << "invalid entry"<< endl;
+    }
+  }
+};
+
 class Matrix{
   int r;
   int c;
@@ -33,10 +54,19 @@ public:
     }
   }
 
+  int rows()const {
+    return r;
+  }
+
+  int columns()const {
+    return c;
+  }
+  
   void set(int row, int col, double value){
     data[row][col] = value;
-      }
-  double get(int row, int col){
+  }
+  
+  double get(int row, int col)const {
     return data[row][col];
   }
 
@@ -48,6 +78,12 @@ public:
   void multiply_row(int row, double scalar){
     for(int i = 0; i < c;i++){
       data[row][i] = scalar*data[row][i];
+    }
+  }
+
+  void multiply_col(int col, double scalar){
+    for(int i = 0; i < r; i++){
+      data[i][col] = scalar*data[i][col];
     }
   }
 
@@ -138,6 +174,24 @@ public:
   
 };
 
+  Vector Vector_transformation(const Matrix& A, const Vector& x){
+    if(A.columns() != x.dimensions()){
+      cout<<"Invalid entries"<<endl;
+      return Vector(0);
+    }
+    Vector B(A.rows());
+    
+    for(int i = 0; i < A.rows(); i++){
+      double dot_product = 0.0;
+      for(int j = 0; j < A.columns(); j++){
+	dot_product += A.get(i,j) * x.get(j);
+	}
+      B.set(dot_product, i);
+    }
+    return B;
+  }
+ 
+  
 int main(){
 
 

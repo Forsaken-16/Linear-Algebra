@@ -4,7 +4,6 @@
 
 int main() {
 
-    // --- Vector tests ---
     std::cout << "=== Vector ===\n";
     Vector v(3);
     v.set(1.0, 0);
@@ -19,7 +18,6 @@ int main() {
         std::cout << "caught exception: " << e.what() << "\n";
     }
 
-    // --- Matrix construction and print ---
     std::cout << "\n=== Matrix basic ===\n";
     Matrix A(2, 3);
     A.set(0, 0, 1); A.set(0, 1, 2); A.set(0, 2, 3);
@@ -27,17 +25,14 @@ int main() {
     std::cout << "A:";
     A.print();
 
-    // --- get ---
     std::cout << "A[1][2] = " << A.get(1, 2) << "\n";
 
-    // --- bounds check on get ---
     try {
         A.get(10, 0);
     } catch (const std::out_of_range& e) {
         std::cout << "caught exception: " << e.what() << "\n";
     }
 
-    // --- swap_rows ---
     std::cout << "\n=== swap_rows ===\n";
     Matrix B(3, 3);
     B.set(0,0,1); B.set(0,1,2); B.set(0,2,3);
@@ -47,17 +42,16 @@ int main() {
     B.swap_rows(0, 2);
     std::cout << "after swapping rows 0 and 2:"; B.print();
 
-    // --- multiply_row ---
     std::cout << "\n=== multiply_row ===\n";
     B.multiply_row(0, 2.0);
     std::cout << "row 0 multiplied by 2:"; B.print();
 
-    // --- multiply_col ---
+ 
     std::cout << "\n=== multiply_col ===\n";
     B.multiply_col(1, 3.0);
     std::cout << "col 1 multiplied by 3:"; B.print();
 
-    // --- add_rows ---
+
     std::cout << "\n=== add_rows ===\n";
     Matrix C(3, 3);
     C.set(0,0,1); C.set(0,1,2); C.set(0,2,3);
@@ -67,7 +61,7 @@ int main() {
     C.add_rows(2, 0, -1.0);
     std::cout << "row 2 += -1 * row 0:"; C.print();
 
-    // --- REF ---
+
     std::cout << "\n=== REF ===\n";
     Matrix D(3, 3);
     D.set(0,0,2); D.set(0,1,1); D.set(0,2,-1);
@@ -78,7 +72,7 @@ int main() {
     std::cout << "after REF:"; D.print();
     std::cout << "rank = " << ref_rank << "\n";
 
-    // --- RREF ---
+
     std::cout << "\n=== RREF ===\n";
     Matrix E(3, 3);
     E.set(0,0,2); E.set(0,1,1); E.set(0,2,-1);
@@ -89,7 +83,7 @@ int main() {
     std::cout << "after RREF:"; E.print();
     std::cout << "rank = " << rref_rank << "\n";
 
-    // --- multiply ---
+
     std::cout << "\n=== Matrix multiply ===\n";
     Matrix F(2, 3);
     F.set(0,0,1); F.set(0,1,2); F.set(0,2,3);
@@ -104,16 +98,14 @@ int main() {
     std::cout << "G:"; G.print();
     Matrix H = F.multiply(G);
     std::cout << "F * G:"; H.print();
-    // expected: [58 64 ; 139 154]
-
-    // --- multiply dimension mismatch ---
+  
     try {
         F.multiply(F);
     } catch (const std::invalid_argument& e) {
         std::cout << "caught exception: " << e.what() << "\n";
     }
 
-    // --- vector_transformation ---
+
     std::cout << "\n=== vector_transformation ===\n";
     Matrix T(2, 3);
     T.set(0,0,1); T.set(0,1,0); T.set(0,2,0);
@@ -126,9 +118,7 @@ int main() {
 
     Vector result = vector_transformation(T, u);
     std::cout << "T * u = " << result.get(0) << " " << result.get(1) << "\n";
-    // expected: 5 7  (identity-like transformation drops the third component)
 
-    // --- vector_transformation dimension mismatch ---
     try {
         Vector bad(5);
         vector_transformation(T, bad);

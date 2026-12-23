@@ -3,7 +3,7 @@
 
 #include <vector>
 #include <stdexcept>
-#include "Vector.h"
+#include "vector.h"
 
 class Matrix {
     int r;

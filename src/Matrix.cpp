@@ -1,5 +1,5 @@
 #include "Matrix.h"
-#include "Vector.h"
+#include "vector.h"
 #include <iostream>
 #include <cmath>
 
@@ -19,9 +19,10 @@ void Matrix::input() {
 void Matrix::print() const {
     std::cout << "\nMatrix:\n";
     for (int i = 0; i < r; i++) {
+        std::cout << "[";
         for (int j = 0; j < c; j++)
             std::cout << data[i][j] << " ";
-        std::cout << std::endl;
+        std::cout << "]" << std::endl;
     }
 }
 

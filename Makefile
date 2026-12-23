@@ -2,9 +2,9 @@ CXXFLAGS = -std=c++17 -Wall -O2 -Iinclude
 BUILD = build
 .PHONY: main markov vector test clean
 
-main: src/main.cpp src/Matrix.cpp src/vector.cpp include/Matrix.h include/vector.h
+main: tests/main.cpp src/Matrix.cpp src/vector.cpp include/Matrix.h include/vector.h
 	mkdir -p $(BUILD)
-	g++ $(CXXFLAGS) src/main.cpp src/Matrix.cpp src/vector.cpp -o $(BUILD)/main
+	g++ $(CXXFLAGS) tests/main.cpp src/Matrix.cpp src/vector.cpp -o $(BUILD)/main
 
 markov: applications/markov.cpp src/Matrix.cpp src/vector.cpp include/Matrix.h include/vector.h
 	mkdir -p $(BUILD)
